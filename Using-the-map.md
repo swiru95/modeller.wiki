@@ -29,7 +29,7 @@ The map draws two kinds of risk differently, so you can see what you know:
 The marks are Critical, High, Medium and Low. An object labelled **▲ High, could be ◆ Critical** has
 a confirmed High and a fact still missing that could make it worse. Each answer turns something
 solid or clears it. The status bar and the Review view count both, for example
-**0 confirmed · 15 possible Critical**.
+**0 confirmed · 20 possible Critical**.
 
 ## Move around
 

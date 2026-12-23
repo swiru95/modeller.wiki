@@ -35,12 +35,28 @@ A threat has two risks:
 
 An open threat can be both, such as a confirmed High that could be Critical.
 
+Confirmed rests only on what somebody, or a service, vouches for. It is not lowered by later answers.
+What it takes as given is the drawing itself: the components and arrows, including the ones listed
+under “please confirm”.
+
+Two things can raise what a threat could be: answering an objective (how critical the system is, who
+attacks it), which is never guessed, and an answer that contradicts an earlier one.
+
+## Who can reach it
+
+A drawing can raise a risk but never cap it. Until somebody confirms that a subnet is private, the
+worst case treats what is in it as reachable from the internet, even if the diagram calls it private.
+The same goes for a data store whose network restriction is unknown, and for a load balancer or
+gateway that nothing is drawn calling: the tool asks who can reach it.
+
 ## Risk score
 
 **Likelihood** (0 to 4) comes from how exposed the target is and how callers authenticate.
 
 - Outside input reaches past the first element: what sits behind an entry point counts as
   indirectly reachable.
+- A queue or service that only accepts signed requests is taken at its word once its access policy
+  is known not to be public. Until then that protection shows as **assumed**.
 - Threats that need a foothold first (stealing a secret, escaping a container) count one step less
   exposed than their target.
 
