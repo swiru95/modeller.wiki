@@ -4,49 +4,65 @@
 
 | PASTA stage | In the tool |
 |---|---|
-| 1 Objectives | `objectives` in the review |
-| 2 Technical scope | Boundaries and elements |
+| 1 Objectives | Criticality, threat actors, multi-tenancy, data categories and availability need |
+| 2 Technical scope | Boundaries and elements; anything left out needs a reason |
 | 3 Decomposition | The graph, its properties and what is missing |
 | 4 Threat analysis | STRIDE rules on elements, calls, connections and boundaries |
-| 5 Weaknesses | Vendor controls that match each element |
-| 6 Attack modelling | Attack paths from outside to data |
+| 5 Weaknesses | Vendor controls that match each element (a list to verify, not an automated check) |
+| 6 Attack modelling | Paths from outside, from stolen administrator access and from suppliers to data |
 | 7 Risk and impact | Scores, existing controls and mitigations |
 
-There are 32 rules, in `framework/catalog/stride_rules.json`. No AI takes part.
+The rules are in `framework/catalog/stride_rules.json`. No AI takes part.
 
 ## Status of a threat
-
-Each rule names one property that closes the threat.
 
 | Status | Meaning |
 |---|---|
 | Open | The property is known and unsafe |
 | Conditional | The property is unknown. A range shows what the answers allow |
-| Covered | The property is safe |
+| Assumed | A document suggests it is safe. Nobody has confirmed it, so it is not counted as closed |
+| Covered | Confirmed safe, or guaranteed by the service itself |
 | Dismissed | You rejected it, with a reason |
 
 ## Risk score
 
 **Likelihood** (0 to 4) comes from how exposed the target is and how callers authenticate.
-**Impact** (1 to 4) comes from the rule's severity and the class of the data, raised for administrator
-or account-wide reach. Their product gives the band:
 
-| Score | 10 or more | 6 to 9 | 3 to 5 | 1 to 2 | 0 |
+- Outside input reaches past the first element: what sits behind an entry point counts as
+  indirectly reachable.
+- Threats that need a foothold first (stealing a secret, escaping a container) count one step less
+  exposed than their target.
+
+**Impact** (1 to 4) comes from the rule's severity and the data: its class for confidentiality, its
+availability need for outages. Personal, card, health and credential data set a minimum class, and a
+business-critical system adds one.
+
+| Likelihood × impact | 10 or more | 6 to 9 | 3 to 5 | 1 to 2 | under 1 |
 |---|---|---|---|---|---|
 | Band | ◆ Critical | ▲ High | ■ Medium | ● Low | ○ Info |
 
 - A public, unauthenticated target holding confidential data, or giving admin rights, is always Critical.
-- A control that is in place caps the risk at Low.
-- Threats to availability and logging ignore the data class.
+- A confirmed control lowers likelihood to 0.5, or to 1 for weaker controls such as a signed token,
+  input validation or rate limiting. High-impact data then stays at Medium.
+- A partial control, such as a blocking web firewall or a private endpoint, lowers likelihood one step.
 
-## Missing information
+## Attack paths
 
-Unknown exposure and authentication count as the worst case, so early results run high. Questions
-are ordered by how far the answer could move the risk, with more weight on High and Critical.
+Paths start outside: a caller (drawn or not), someone who stole a user's password, a leaked secret or
+static key, a stolen administrator sign-in, an open network or a compromised supplier.
+
+A compromised workload uses its own legitimate access without breaking anything, so securing one link
+does not remove a path that goes through the application. Only taking control of a new workload needs
+a weakness. A path is rated by its hardest weakness, and only the twelve highest are shown.
+
+## Silence is not safety
+
+**Objectives and limits** lists what was not assessed: STRIDE categories with no rule for an element,
+security controls that are not targets themselves, and everything you left out.
 
 ## Limits
 
 - The weights and band limits are a draft and have not been calibrated against real cases.
 - The rules, their severities and their links to vendor controls have not been reviewed.
-- Privacy threats are not analysed yet.
+- Privacy threats are not analysed, and vendor controls exist only for AWS and Kubernetes.
 - A design review is not a penetration test.

@@ -3,7 +3,8 @@ ignores.
 
 ## A small example
 
-Save this as `reviews/my-app/review.json`, then open the folder in VS Code.
+Run **Threat Model: Create a Review…** for a starting file, or save this as
+`reviews/my-app/review.json`.
 
 ```json
 {
@@ -31,13 +32,13 @@ Save this as `reviews/my-app/review.json`, then open the folder in VS Code.
 }
 ```
 
-It gives 18 threats and 23 questions.
+It gives a few dozen threats and questions to start from.
 
 ## The parts
 
 | Part | Holds |
 |---|---|
-| `objectives` | What the system is for |
+| `objectives` | `business_purpose`, and optionally `criticality`, `threat_actors` (`external`, `insider`, `supplier`), `multi_tenant`, `processes`, `compliance` |
 | `boundaries` | Trust zones, nested with `parent` |
 | `elements` | Things: each has a `class` and sits in one `boundary` |
 | `data_assets` | Kinds of data |
@@ -58,10 +59,18 @@ It gives 18 threats and 23 questions.
 | `component_types` | `load_balancer` | Firewall, TLS policy and access log rules |
 | `component_types` | `private_endpoint` | Endpoint policy rule |
 | `component_types` | `logging_monitoring` | Log access and log protection rules |
-| `component_types` | `secrets_keys`, `identity` | Answers the "no secrets store" and "no identity provider" questions |
+| `component_types` | `secrets_keys`, `identity` | Key access and multi-factor rules on a security service |
+| `component_types` | `vpn`, `firewall` | Tunnel authentication and rule set rules on a network element |
+| `component_types` | `k8s_service`, `private_endpoint`, `nat` | Traffic passes through: one connection, one encryption threat |
+| `component_types` | `ci_cd`, `dns` | Answers the pipeline and DNS questions |
 | `service` | `aws:rds`, `aws:sqs`, `aws:eks`, `aws:alb`, `aws:ec2`, `aws:account` | Links to AWS Security Hub controls |
 
 `network` elements pass requests through: authentication is asked once, at the element behind them.
+One that nothing calls is treated as an entry point with an unknown caller.
+
+A subnet fact `internet_route` of `yes` exposes what is inside it, unless the element's
+`network_restriction` is `callers_only`. Leaving an element out (`"in_scope": false`) or marking a fact
+`not_applicable` needs a `reason`.
 
 ## Facts
 
@@ -69,8 +78,9 @@ It gives 18 threats and 23 questions.
 {"value": "tls", "source": "document", "evidence": {"file": "design.pdf", "page": 3, "quote": "HTTPS"}}
 ```
 
-`source` is `user`, `document`, `parsed`, `ai_extracted` or `derived`. Facts marked `document`,
-`parsed` or `ai_extracted` need evidence. The allowed values for each property are in
+`source` is `user`, `document`, `parsed` or `ai_extracted`. Facts marked `document`, `parsed` or
+`ai_extracted` need evidence, and until you confirm them they can raise a risk but not lower it.
+Only `categories` takes a list. A `service` is written `provider:name`. The allowed values for each property are in
 `framework/catalog/properties.json`, and the full format in `framework/schema/review.schema.json`.
 
 ## Check it

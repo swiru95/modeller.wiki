@@ -29,7 +29,7 @@ Build the package (no npm needed):
     python3 extension/package.py
 
 Then in VS Code run **Extensions: Install from VSIX…** from the Command Palette and choose
-`extension/threat-model-0.1.0.vsix`.
+`extension/threat-model-0.2.0.vsix`.
 
 The installed extension runs the Python code from the folder it was built in. If you move the folder,
 build and install again, or set `threatModel.home` in your settings.
@@ -41,7 +41,8 @@ extension loaded and the example review.
 
 ## Open a review
 
-Open any folder that contains a `review.json`, then click the hexagon icon in the activity bar.
+Click the hexagon icon in the activity bar. With no review in the folder it offers to open the
+example, create a review or read this guide. Otherwise it loads the `review.json` it finds.
 If you have several reviews, use **Select Review…** at the top of the Review view.
 
 ## Settings

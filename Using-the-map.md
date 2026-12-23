@@ -18,7 +18,7 @@ Open the map with **Open map** in the Review view, or by clicking the status bar
 | Moving dots | Which way the data travels |
 | ◆ ▲ ■ ● ○ | Critical, High, Medium, Low, Info |
 
-**"up to High"** means the facts that would settle it are missing.
+A range such as **Low–Critical** means the facts that would settle it are missing.
 
 ## Move around
 
@@ -26,20 +26,25 @@ Open the map with **Open map** in the Review view, or by clicking the status bar
 |---|---|
 | Move an object | Drag it |
 | Move a whole zone | Drag its title |
+| Fold or unfold a zone | Double-click its title; it becomes one tile with its worst risk |
+| Centre on an object | Double-click it, or type its name in **Find** and press Enter |
 | Rotate | Drag empty space, or use the arrow keys after clicking the map |
-| Pan | Shift-drag, or drag with the right button |
-| Zoom | Scroll, or the **+** and **−** buttons |
-| Straighten the view | **Top view** or **3D view** |
-| Undo your moves | **Reset layout** |
+| Pan | Shift-drag, Alt-drag, or switch **Pan** on |
+| Zoom | Scroll (towards the pointer), or **+** and **−** |
+| Straighten the view | **Top** or **3D** |
+| Undo a move | **Undo**, or Cmd/Ctrl+Z |
+| Restore the layout | **Reset layout**, then click again to confirm |
+| Use the keyboard | **[** and **]** pick an object, **Enter** opens it, **Esc** closes |
 
-Positions are saved in `layout.json` next to the review.
+**?** shows this legend on the map. Positions are saved in `layout.json` next to the review.
 
 ## Details of one object
 
 Click an object or a zone title. The panel lists its properties, the connections into it, the data it
-holds and its threats. Click a property to change it. **Esc** or **×** closes the panel.
+holds and its threats. Click a property to answer it right there. Click a threat to see why it has
+that score, what would close it, and to dismiss it.
 
-![Details panel](images/object-details.png)
+![Answering in the panel](images/answer-in-panel.png)
 
 ## Colour by
 
@@ -53,6 +58,10 @@ hologram**.
 The second menu lists routes from outside to data. Choose one to light it up and fade the rest.
 
 ![An attack path](images/attack-path.png)
+
+## Folding
+
+![A folded cluster](images/folded-zone.png)
 
 ## Layers
 

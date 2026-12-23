@@ -12,6 +12,7 @@ the threats, the controls already in place and what to do about the rest.
 | Components | Every element with its security properties |
 | Questions | What is missing, ordered by how much the answer could change the risk |
 | Threats | STRIDE threats with a risk band, or a range while facts are missing |
+| Interview | One question at a time on the map, most important first |
 | Attack paths | Routes from outside the system to its data |
 | Existing controls | What already protects it, and the evidence for that |
 | Mitigations | What to change, with the risk before and after |

@@ -9,11 +9,15 @@ Everything the extension does goes through one command line. Run it from the rep
 
     $PY framework/tm.py answer reviews/reference-aws orders.classification confidential --note "product owner"
     $PY framework/tm.py answer reviews/reference-aws 'customer~order-api.authentication' token
+    $PY framework/tm.py answer reviews/reference-aws rds.backup --waiting --note "asked the platform team"
+    $PY framework/tm.py answer reviews/reference-aws rds.backup --not-applicable "rebuilt from source"
+    $PY framework/tm.py answer reviews/reference-aws order-api.security_logging security_events --also order-worker.security_logging
     $PY framework/tm.py clear reviews/reference-aws orders.classification
+    $PY framework/tm.py resolve reviews/reference-aws design:admin-path --note "break-glass role with MFA"
     $PY framework/tm.py dismiss reviews/reference-aws queue-block:sqs --reason "handled by the consumer"
     $PY framework/tm.py restore reviews/reference-aws queue-block:sqs
 
-Answer ids are shown in the report and the Questions table. `caller~target` means a request from one
+Answer ids are shown under each question in the report and the Questions table. `caller~target` means a request from one
 element to another; keep the quotes.
 
 ## HTML report
