@@ -47,7 +47,7 @@ Every way offers the same things:
 |---|---|
 | A value | Recorded as your answer |
 | **Don't know yet** | Stays unknown and moves to **Waiting for an answer**, with who to ask |
-| **Doesn't apply…** | Needs a reason; the threat is left out and listed as not assessed |
+| **Doesn't apply…** | Needs a reason; the threat is left out and listed as not assessed. A data class marked this way is treated as confidential, never as public |
 | **Same answer for N similar** | Applies it to the other objects with the same question (offered after you pick a value) |
 
 ## Questions about the design
