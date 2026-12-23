@@ -13,12 +13,23 @@ Open the map with **Open map** in the Review view, or by clicking the status bar
 | Double pyramid | Security service |
 | Figure | Person or external actor |
 | Framed area | Trust boundary: account, network, subnet, cluster, namespace |
-| Solid line with arrow | A request, pointing from the caller |
-| Dashed line | Logs or telemetry |
+| Line with arrow | A request, pointing from the caller |
+| Dotted line | Logs or telemetry |
 | Moving dots | Which way the data travels |
-| ◆ ▲ ■ ● ○ | Critical, High, Medium, Low, Info |
 
-A range such as **Low–Critical** means the facts that would settle it are missing.
+## Confirmed and possible
+
+The map draws two kinds of risk differently, so you can see what you know:
+
+| Drawn | Marks | It means |
+|---|---|---|
+| Solid | ◆ ▲ ■ ● | **Confirmed**: the known facts prove it |
+| Dashed | ◇ △ □ ○ and “could be” | **Possible**: missing facts still allow it |
+
+The marks are Critical, High, Medium and Low. An object labelled **▲ High, could be ◆ Critical** has
+a confirmed High and a fact still missing that could make it worse. Each answer turns something
+solid or clears it. The status bar and the Review view count both, for example
+**0 confirmed · 15 possible Critical**.
 
 ## Move around
 
@@ -26,14 +37,14 @@ A range such as **Low–Critical** means the facts that would settle it are miss
 |---|---|
 | Move an object | Drag it |
 | Move a whole zone | Drag its title |
-| Fold or unfold a zone | Double-click its title; it becomes one tile with its worst risk |
+| Fold or unfold a zone | Double-click its title; it becomes one tile with the highest risk inside |
 | Centre on an object | Double-click it, or type its name in **Find** and press Enter |
 | Rotate | Drag empty space, or use the arrow keys after clicking the map |
 | Pan | Shift-drag, Alt-drag, or switch **Pan** on |
 | Zoom | Scroll (towards the pointer), or **+** and **−** |
 | Straighten the view | **Top** or **3D** |
 | Undo a move | **Undo**, or Cmd/Ctrl+Z |
-| Restore the layout | **Reset layout**, then click again to confirm |
+| Restore the layout | **Reset**, then click again to confirm |
 | Use the keyboard | **[** and **]** pick an object, **Enter** opens it, **Esc** closes |
 
 **?** shows this legend on the map. Positions are saved in `layout.json` next to the review.
@@ -56,6 +67,7 @@ hologram**.
 ## Attack paths
 
 The second menu lists routes from outside to data. Choose one to light it up and fade the rest.
+A path is dashed and marked “could be” until every weakness on it is confirmed.
 
 ![An attack path](images/attack-path.png)
 

@@ -3,14 +3,35 @@ question, and shows a threat as **conditional** until you answer.
 
 ## Interview mode
 
-**Interview** on the map, or **Interview me** in the Review view, asks one question at a time. It
-starts with the objectives (what is at stake, who would attack, whether tenants share the system),
-then facts by how much they matter, then questions about the design. The camera moves to the object
-in question. Pick an answer and the next one appears.
+**Interview** on the map, or **Interview me** in the Review view, asks one question at a time. The
+camera moves to the object in question. Pick an answer and the next one appears.
 
 ![The first question](images/interview-start.png)
 
-**Skip** and **Back** move through the list. The bar shows how far you are.
+It works in three rounds, so that the answers that matter most come first:
+
+| Round | Asks |
+|---|---|
+| 1 | The objectives, then every fact that decides whether a possible Critical is real |
+| 2 | What decides the possible Highs |
+| 3 | Everything else |
+
+When a round is done it says where you stand and offers the next one.
+
+![The end of round 1](images/interview-round-done.png)
+
+| You want to | Do |
+|---|---|
+| Leave a question for later | **Skip**; the end of the round offers the skipped ones again |
+| Return to an answer | **← Back** |
+| Ask one team only | Pick the team at the bottom of the panel |
+| Look at something on the map | Click it. The interview pauses; **Resume interview** continues it |
+| Pause | **Esc** or **×** |
+| Stop | **Finish**, which shows what changed |
+
+![What changed](images/interview-summary.png)
+
+The interview stays where it was if you move the map to its own window.
 
 ## Other ways to answer
 
@@ -48,9 +69,9 @@ close a threat until you confirm it.
 
 ## What changes
 
-After a few answers (order data is confidential, the API does not authenticate customers and does not
-validate input, the database is encrypted), two threats are **open** and Critical: they follow from
-the facts, not just from what might be.
+After round 1 of the example, with mostly safe answers but no authentication, input validation or
+rate limiting on the API, the four Criticals that remain are **confirmed**: they follow from the
+facts, not from what might be. Everything else that could have been Critical is cleared.
 
 ![After answering](images/after-answers.png)
 

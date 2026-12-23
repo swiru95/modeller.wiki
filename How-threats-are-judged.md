@@ -19,10 +19,21 @@ The rules are in `framework/catalog/stride_rules.json`. No AI takes part.
 | Status | Meaning |
 |---|---|
 | Open | The property is known and unsafe |
-| Conditional | The property is unknown. A range shows what the answers allow |
+| Conditional | The property is unknown. It shows how bad it could be |
 | Assumed | A document suggests it is safe. Nobody has confirmed it, so it is not counted as closed |
 | Covered | Confirmed safe, or guaranteed by the service itself |
 | Dismissed | You rejected it, with a reason |
+
+## Confirmed and possible
+
+A threat has two risks:
+
+- **Confirmed** is what the known facts prove. Only an **open** threat can have it, and only when a
+  person, or the service itself, vouches for the unsafe value. What a document says is not enough.
+- **Could be** is the worst that the missing facts still allow. The explanation says what that takes
+  for granted, for example “worst case, if the data is regulated”.
+
+An open threat can be both, such as a confirmed High that could be Critical.
 
 ## Risk score
 
@@ -53,7 +64,8 @@ static key, a stolen administrator sign-in, an open network or a compromised sup
 
 A compromised workload uses its own legitimate access without breaking anything, so securing one link
 does not remove a path that goes through the application. Only taking control of a new workload needs
-a weakness. A path is rated by its hardest weakness, and only the twelve highest are shown.
+a weakness. A path is rated by its hardest weakness, is confirmed only when every weakness on it is,
+and only the twelve highest are shown.
 
 ## Silence is not safety
 

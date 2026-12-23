@@ -29,7 +29,7 @@ Build the package (no npm needed):
     python3 extension/package.py
 
 Then in VS Code run **Extensions: Install from VSIX…** from the Command Palette and choose
-`extension/threat-model-0.2.0.vsix`.
+`extension/threat-model-0.3.0.vsix`.
 
 The installed extension runs the Python code from the folder it was built in. If you move the folder,
 build and install again, or set `threatModel.home` in your settings.

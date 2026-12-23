@@ -5,9 +5,9 @@ secondary side bar like any VS Code view.
 
 | View | Contents | Click an item to |
 |---|---|---|
-| Review | Counts and shortcuts | Open the map, the interview or a table |
+| Review | Confirmed and possible Criticals, counts and shortcuts | Open the map, the interview or a table |
 | Components | Zones, elements and their properties | Show it on the map, or set a property |
-| Questions | Design gaps, missing facts, waiting and resolved | Answer or resolve it |
+| Questions | Design gaps, the three rounds of missing facts, waiting and resolved | Answer or resolve it |
 | Threats | Open, conditional, assumed, covered, dismissed | Show where it applies on the map |
 | Attack Paths | Routes to data, with their steps | Light up the path |
 | Existing Controls | What protects it, hover for the evidence | Show it on the map |
