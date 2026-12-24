@@ -52,6 +52,9 @@ self-hosted one, write `~/.config/threat-model/models.json`:
 {"models": {"local": {"kind": "openai", "model": "my-model", "base_url": "http://localhost:8080/v1", "self_hosted": true}}}
 ```
 
+If the server needs a key, add `"api_key_file": "~/path/to/key"` or `"api_key_env": "VARIABLE_NAME"`. `"max_tokens"` raises a
+server's reply limit.
+
 A review marked `"private": true`, one under `reviews/private/`, or a step given a document from there goes only to a
 self-hosted model on your own network. Before anything goes to a hosted model, the extension asks you.
 
