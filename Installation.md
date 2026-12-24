@@ -29,7 +29,7 @@ Build the package (no npm needed):
     python3 extension/package.py
 
 Then in VS Code run **Extensions: Install from VSIX…** from the Command Palette and choose
-`extension/threat-model-0.3.0.vsix`.
+`extension/threat-model-0.4.0.vsix`.
 
 The installed extension runs the Python code from the folder it was built in. If you move the folder,
 build and install again, or set `threatModel.home` in your settings.
@@ -51,6 +51,8 @@ If you have several reviews, use **Select Review…** at the top of the Review v
 |---|---|
 | `threatModel.home` | Folder that holds `framework/` and `data-schema/`. Empty: the one the package was built from |
 | `threatModel.pythonPath` | Python to use. Empty: `data-schema/.venv`, otherwise `python3` |
+| `threatModel.reviewer` | Your name, recorded with answers, decisions and sign-offs. Asked for when first needed |
+| `threatModel.modelsFile` | File that adds AI models. Empty: `~/.config/threat-model/models.json` |
 
 The extension does not run in an untrusted (Restricted Mode) workspace.
 

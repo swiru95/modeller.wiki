@@ -12,7 +12,7 @@
 | 6 Attack modelling | Paths from outside, from stolen administrator access and from suppliers to data |
 | 7 Risk and impact | Scores, existing controls and mitigations |
 
-The rules are in `framework/catalog/stride_rules.json`. No AI takes part.
+The rules are in `framework/catalog/stride_rules.json`. Only these rules compute risk; a model can [propose threats](Process-and-sign-off) for a person to keep or reject.
 
 ## Status of a threat
 

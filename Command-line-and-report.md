@@ -20,6 +20,9 @@ Everything the extension does goes through one command line. Run it from the rep
 Answer ids are shown under each question in the report and the Questions table. `caller~target` means a request from one
 element to another; keep the quotes.
 
+Decisions, sign-offs, change triggers and the AI steps are commands too: see
+[Process, sign-off and AI](Process-and-sign-off).
+
 ## HTML report
 
 `run` writes `report.html` in the review folder: the map and all tables in one file that works

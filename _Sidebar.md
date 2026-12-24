@@ -8,3 +8,4 @@
 - [Your own architecture](Review-your-own-architecture)
 - [How threats are judged](How-threats-are-judged)
 - [Command line and report](Command-line-and-report)
+- [Process, sign-off and AI](Process-and-sign-off)

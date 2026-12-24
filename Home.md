@@ -16,6 +16,7 @@ the threats, the controls already in place and what to do about the rest.
 | Attack paths | Routes from outside the system to its data |
 | Existing controls | What already protects it, and the evidence for that |
 | Mitigations | What to change, with the risk before and after |
+| Process | Sign-offs, exit criteria, AI proposals and what changed since the last signature |
 
 ## Start here
 
@@ -26,12 +27,13 @@ the threats, the controls already in place and what to do about the rest.
 5. [Review your own architecture](Review-your-own-architecture)
 6. [How threats are judged](How-threats-are-judged)
 7. [Command line and HTML report](Command-line-and-report)
+8. [Process, sign-off and AI](Process-and-sign-off)
 
 ## State of the project
 
 This is a personal lab project at an early stage.
 
-- **No AI yet.** You write the architecture down by hand in `review.json`. Reading it from a diagram is planned.
+- **AI only proposes.** A model can draft the system from a diagram and suggest threats and mitigations. A person accepts each.
 - **One example.** The AWS order-processing scenario in `reviews/reference-aws`.
 - **AWS and Kubernetes** have links to vendor controls. Other platforms get the threats without them.
 - **The rules, severities and risk weights are unreviewed drafts.** Treat the results as prompts for your own judgement.
