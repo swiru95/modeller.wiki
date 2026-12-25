@@ -3,7 +3,9 @@ ignores.
 
 ## A small example
 
-Run **Threat Model: Create a Review…** for a starting file, or save this as
+Run **Threat Model: Create a Review…** for a starting file. It asks whether the system is private, and puts a private
+one in `reviews/private/`. To write an architecture document and have a model draft the system from it, see the
+[examples](https://github.com/swiru95/modeller/tree/main/examples). To write the file by hand, save this as
 `reviews/my-app/review.json`.
 
 ```json
