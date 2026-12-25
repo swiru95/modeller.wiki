@@ -36,7 +36,9 @@ asks for gate 1 again, a design change for gate 2.
 
 ## AI steps
 
-**Run AI Step** offers four tasks. Nothing a model returns counts until a person accepts it.
+**Run AI Step** offers four tasks. Nothing a model returns counts until a person accepts it. For `decompose`, fill in the
+[architecture reference template](https://github.com/swiru95/modeller/blob/main/examples/README.md):
+one document with your diagrams as pictures, which go to the model with it.
 
 | Task | What you get |
 |---|---|
